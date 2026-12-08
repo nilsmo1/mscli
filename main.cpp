@@ -5,14 +5,13 @@
 #include <termios.h>
 #include <memory>
 #include <cstdint>
-#include <thread>
 #include <vector>
 #include "escapeCodes.h"
 
 #define ROWS 15
 #define COLS 17
 
-#define MINE_PROBABILITY_PERCENTAGE 1
+#define MINE_PROBABILITY_PERCENTAGE 15
 
 enum struct State { Hidden, Flagged, Shown };
 
