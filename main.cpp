@@ -5,13 +5,14 @@
 #include <termios.h>
 #include <memory>
 #include <cstdint>
+#include <thread>
 #include <vector>
 #include "escapeCodes.h"
 
 #define ROWS 15
 #define COLS 17
 
-#define MINE_PROBABILITY_PERCENTAGE 15
+#define MINE_PROBABILITY_PERCENTAGE 1
 
 enum struct State { Hidden, Flagged, Shown };
 
@@ -264,6 +265,22 @@ struct Field
         return true;
     }
 
+    bool noHiddenCells()
+    {
+        for (const auto& row : container)
+        {
+            for (auto& cell : row)
+            {
+                if (cell->isHidden())
+                {
+                    return false;
+                }
+            }
+        }
+
+        return true;
+    }
+
     void showAllMines()
     {
         for (const auto& row : container)
@@ -326,7 +343,8 @@ int main() {
         }
 
         if (field.allMinesFlagged() &&
-            field.noEmptiesFlagged())
+            field.noEmptiesFlagged() &&
+            field.noHiddenCells())
         {
             field.displayField(true);
             std::cout << "\nYou win! You found all " << field.mineCount << " mines!\n";
